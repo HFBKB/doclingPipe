@@ -1,0 +1,39 @@
+# ==============================================================================
+# Configuration du Pipeline de Conversion Docling
+# Optimisé pour les manuels techniques industriels lourds à haute densité (TNC)
+# ==============================================================================
+
+# Gestion des dossiers de travail
+paths:
+  input_dir: "./input"
+  output_dir: "./output"
+
+# Configuration ultra-robuste pour documents géants
+batching:
+  # Active le traitement par lots pour vider régulièrement la RAM
+  enabled: true
+
+  # Réduit à 10 pages. Plus le lot est court, plus la mémoire C++ est purgée souvent.
+  size: 10
+
+  # Permet de reprendre là où le script s'est arrêté (recherche les fichiers _part_*.md)
+  resume: true
+
+# Paramètres critiques d'optimisation de la mémoire (RAM)
+pipeline:
+  # CRITIQUE : Passer à 1 force un traitement séquentiel des pages dans le lot.
+  # Cela évite la multiplication par 4 de l'empreinte mémoire des modèles d'IA (TableTransformer).
+  num_threads: 1
+
+  # Désactive l'OCR (lecture directe du texte natif du PDF).
+  do_ocr: false
+
+  # Extraction haute fidélité des tableaux préservée.
+  table_mode: "accurate"
+
+  # Désactivation de l'enrichissement des formules (gain de RAM et CPU majeur).
+  do_formula_enrichment: false
+
+  # Extraction et rendu des images.
+  generate_page_images: false
+  images_scale: 1.0
